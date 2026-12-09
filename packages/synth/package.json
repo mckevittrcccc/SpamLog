@@ -1,0 +1,16 @@
+{
+  "name": "@spamlog/synth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "synth": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@spamlog/domain": "workspace:*"
+  }
+}

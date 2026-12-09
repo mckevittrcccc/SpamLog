@@ -1,0 +1,34 @@
+// Puts Google's Maven Central mirror ahead of Maven Central in every repository
+// list of the Android build, including included builds and plugin resolution.
+// Maven Central stays as the fallback for anything the mirror lacks.
+
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def CENTRAL = ['https://repo.maven.apache.org/maven2', 'https://repo1.maven.org/maven2']
+
+def addMirror = { RepositoryHandler repos ->
+  def present = repos.find { it instanceof MavenArtifactRepository && it.url.toString().startsWith(MIRROR) }
+  if (present) return
+  def central = repos.find { r ->
+    r instanceof MavenArtifactRepository && CENTRAL.any { r.url.toString().startsWith(it) }
+  }
+  if (!central) return
+  def mirror = repos.maven { it.name = 'MavenCentralMirror'; it.url = MIRROR }
+  repos.remove(mirror)
+  repos.add(repos.indexOf(central), mirror)
+}
+
+def watch = { RepositoryHandler repos ->
+  addMirror(repos)
+  repos.whenObjectAdded { addMirror(repos) }
+}
+
+beforeSettings { settings ->
+  watch(settings.pluginManagement.repositories)
+  watch(settings.buildscript.repositories)
+  watch(settings.dependencyResolutionManagement.repositories)
+}
+
+allprojects { project ->
+  watch(project.buildscript.repositories)
+  watch(project.repositories)
+}

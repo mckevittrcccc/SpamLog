@@ -1,0 +1,28 @@
+{
+  "name": "spamlog",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @spamlog/server run env && pnpm --parallel --filter @spamlog/server --filter @spamlog/web dev",
+    "seed": "pnpm --filter @spamlog/server seed",
+    "token": "pnpm --filter @spamlog/server run token",
+    "gen:sql": "pnpm --filter @spamlog/server gen:sql",
+    "gen:openapi": "pnpm --filter @spamlog/server gen:openapi",
+    "synth": "pnpm --filter @spamlog/synth synth",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "apk": "pnpm --filter @spamlog/mobile build:apk",
+    "phone": "pnpm --filter @spamlog/mobile phone",
+    "dev:server": "pnpm --filter @spamlog/server dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@spamlog/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "HOST=${HOST:-0.0.0.0} tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "seed": "tsx scripts/seed.ts",
+    "token": "tsx scripts/token.ts",
+    "env": "tsx scripts/env.ts",
+    "gen:sql": "tsx scripts/gen-sql.ts",
+    "gen:openapi": "tsx scripts/gen-openapi.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "@fastify/swagger": "^9.9.3",
+    "@fastify/swagger-ui": "^6.1.3",
+    "@spamlog/api": "workspace:*",
+    "@spamlog/domain": "workspace:*",
+    "@spamlog/synth": "workspace:*",
+    "fastify": "^5.12.8",
+    "fastify-type-provider-zod": "^7.0.0",
+    "openapi-types": "^12.1.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}
