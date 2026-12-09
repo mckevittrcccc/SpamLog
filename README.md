@@ -1,6 +1,6 @@
 # SpamLog
 
-For project report, see /Report.<pdf, docx, md>.
+For project report, see /API_DESIGN_REFLECTION.md .
 
 Personal, adversarial CRM for documenting suspected spam calls. Brief: `notes/Project_Brief.md`.
 
