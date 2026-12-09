@@ -1,5 +1,7 @@
 # SpamLog
 
+For project report, see /Report.<pdf, docx, md>.
+
 Personal, adversarial CRM for documenting suspected spam calls. Brief: `notes/Project_Brief.md`.
 
 **Test it:** start with *Run it* below, then follow `notes/How_to_Test_It.md` (curl commands
